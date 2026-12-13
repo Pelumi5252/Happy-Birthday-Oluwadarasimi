@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Oluwadarasimi ✨</title>
+  <meta property="og:title" content="Happy Birthday, Oluwadarasimi ✨" />
+  <meta property="og:description" content="A romantic birthday keepsake celebrating your gorgeous spirit, your generosity, and how grateful I am to be in your life." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FFF8F6;
+      --bg-blush: #FCE3EC;
+      --card-white: #FFFFFF;
+      --rose-primary: #D4527E;
+      --rose-dark: #972950;
+      --rose-soft: #F7BED1;
+      --gold-accent: #C58E4E;
+      --text-main: #3A2029;
+      --text-muted: #775260;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-blush) 48%, var(--bg-cream) 100%);
+      color: var(--text-main);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Welcome Overlay */
+    #welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: radial-gradient(circle at top, #FFFDFC 0%, #FADAE6 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    #welcome-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.45rem 1.25rem;
+      border-radius: 999px;
+      background: rgba(212, 82, 126, 0.13);
+      color: var(--rose-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+    }
+
+    .splash-title {
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      font-weight: 700;
+      color: var(--rose-dark);
+      line-height: 1.06;
+      margin-bottom: 1rem;
+    }
+
+    .splash-sub {
+      max-width: 520px;
+      color: var(--text-muted);
+      font-size: 1.06rem;
+      line-height: 1.72;
+      margin-bottom: 2.2rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rose-primary), var(--rose-dark));
+      color: #fff;
+      border: none;
+      padding: 0.95rem 2.25rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(151, 41, 80, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 36px rgba(151, 41, 80, 0.36);
+    }
+
+    .btn-soft {
+      background: #FFF2F6;
+      color: var(--rose-dark);
+      border: 1.5px solid var(--rose-soft);
+      padding: 0.75rem 1.45rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-soft:hover {
+      background: var(--rose-soft);
+    }
+
+    /* Music Button */
+    #music-toggle {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 90;
+      background: var(--card-white);
+      border: 1.5px solid var(--rose-soft);
+      color: var(--rose-dark);
+      padding: 0.75rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(58, 32, 41, 0.12);
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--rose-primary);
+      display: inline-block;
+    }
+
+    .playing .pulse-dot {
+      animation: pulse 1.3s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(212, 82, 126, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(212, 82, 126, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 82, 126, 0); }
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem 6rem;
+    }
+
+    header.hero {
+      min-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 1rem 2rem;
+    }
+
+    header.hero h1 {
+      font-size: clamp(2.8rem, 7.8vw, 5.6rem);
+      color: var(--rose-dark);
+      line-height: 1.05;
+      margin-bottom: 1.1rem;
+    }
+
+    header.hero p {
+      max-width: 620px;
+      font-size: 1.14rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .scroll-cue {
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose-primary);
+      font-weight: 600;
+      animation: floatY 2.4s ease-in-out infinite;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(7px); }
+    }
+
+    section { padding: 4.2rem 0; }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 2.6rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      color: var(--rose-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Slideshow */
+    .slideshow-shell {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--card-white);
+      border-radius: 30px;
+      padding: clamp(1.3rem, 3.5vw, 2.4rem);
+      border: 1.5px solid var(--rose-soft);
+      box-shadow: 0 22px 55px rgba(151, 41, 80, 0.13);
+      touch-action: pan-y;
+    }
+
+    .slide-stage {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.8rem;
+      align-items: center;
+    }
+
+    .slide-photo-frame {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #FFF0F5, #FADBE6);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(151, 41, 80, 0.12);
+    }
+
+    .slide-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .slide-counter {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-accent);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    .slide-story h3 {
+      font-size: clamp(1.9rem, 4vw, 2.55rem);
+      color: var(--rose-dark);
+      line-height: 1.15;
+      margin-bottom: 0.9rem;
+    }
+
+    .slide-story p {
+      font-size: 1.04rem;
+      line-height: 1.8;
+      color: var(--text-main);
+      margin-bottom: 1.4rem;
+    }
+
+    .slide-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.38rem;
+      font-style: italic;
+      color: var(--rose-primary);
+      border-left: 3px solid var(--rose-soft);
+      padding-left: 0.95rem;
+    }
+
+    .slide-controls {
+      margin-top: 1.8rem;
+      padding-top: 1.3rem;
+      border-top: 1px solid rgba(247, 190, 209, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .slide-dots {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .dot-btn {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: none;
+      background: var(--rose-soft);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot-btn.active {
+      width: 28px;
+      border-radius: 999px;
+      background: var(--rose-dark);
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.7rem;
+    }
+
+    .photo-card {
+      background: var(--card-white);
+      padding: 1rem 1rem 1.35rem;
+      border-radius: 22px;
+      box-shadow: 0 14px 35px rgba(151, 41, 80, 0.08);
+      border: 1px solid rgba(247, 190, 209, 0.6);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+
+    @media (hover: hover) {
+      .photo-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 22px 45px rgba(151, 41, 80, 0.15);
+      }
+      .photo-card:hover .photo-wrap img { transform: scale(1.05); }
+    }
+
+    .photo-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 15px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #FFF0F5, #FCE2EA);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.55s ease;
+    }
+
+    .photo-fallback-msg {
+      display: none;
+      text-align: center;
+      padding: 1.2rem;
+      color: var(--rose-dark);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .photo-wrap.broken img { display: none; }
+    .photo-wrap.broken .photo-fallback-msg { display: block; }
+
+    .photo-caption {
+      margin-top: 0.95rem;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--rose-dark);
+    }
+
+    /* Compliments */
+    .compliments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .compliment-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--rose-soft);
+      border-radius: 22px;
+      padding: 2rem 1.6rem;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(151, 41, 80, 0.06);
+    }
+
+    .compliment-icon {
+      font-size: 1.9rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .compliment-card h3 {
+      font-size: 1.55rem;
+      color: var(--rose-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .compliment-card p {
+      font-size: 0.96rem;
+      line-height: 1.68;
+      color: var(--text-muted);
+    }
+
+    /* Note Jar & Wish Box */
+    .wish-jar-box, .wish-maker-box {
+      max-width: 700px;
+      margin: 0 auto;
+      background: var(--card-white);
+      border: 1.5px solid var(--rose-soft);
+      border-radius: 26px;
+      padding: 2.4rem 1.8rem;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(151, 41, 80, 0.08);
+    }
+
+    .wish-note-display {
+      min-height: 98px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-style: italic;
+      color: var(--rose-dark);
+      line-height: 1.48;
+      margin: 1rem 0 1.6rem;
+    }
+
+    .wish-input-row {
+      display: flex;
+      gap: 0.7rem;
+      margin-top: 1.2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .wish-input-row input {
+      flex: 1 1 260px;
+      padding: 0.85rem 1.15rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--rose-soft);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    #wish-sealed-msg {
+      margin-top: 1.1rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.38rem;
+      font-style: italic;
+      color: var(--rose-dark);
+      min-height: 1.6rem;
+    }
+
+    /* Letter */
+    .letter-box {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--card-white);
+      border-radius: 28px;
+      padding: clamp(2rem, 5vw, 3.8rem);
+      box-shadow: 0 20px 55px rgba(151, 41, 80, 0.12);
+      border: 1px solid var(--rose-soft);
+      position: relative;
+    }
+
+    .letter-box::before {
+      content: "✿";
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-cream);
+      color: var(--rose-primary);
+      font-size: 1.6rem;
+      padding: 0 0.8rem;
+    }
+
+    .letter-greeting {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.15rem;
+      font-weight: 600;
+      color: var(--rose-dark);
+      margin-bottom: 1.3rem;
+    }
+
+    .letter-body p {
+      font-size: 1.06rem;
+      line-height: 1.92;
+      color: var(--text-main);
+      margin-bottom: 1.25rem;
+    }
+
+    .letter-sign {
+      margin-top: 2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.62rem;
+      font-style: italic;
+      color: var(--rose-dark);
+    }
+
+    .wish-btn-wrap {
+      text-align: center;
+      margin-top: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      justify-content: center;
+    }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 18, 24, 0.9);
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      gap: 0.9rem;
+    }
+
+    #lightbox.open { display: flex; }
+
+    #lightbox img {
+      max-width: 92vw;
+      max-height: 78vh;
+      border-radius: 16px;
+    }
+
+    #lightbox-caption {
+      color: #FFE4EC;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      text-align: center;
+    }
+
+    #lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Welcome Overlay -->
+  <div id="welcome-overlay">
+    <span class="badge">For My Gorgeous Friend</span>
+    <h1 class="splash-title">Happy Birthday,<br>Oluwadarasimi ✨</h1>
+    <p class="splash-sub">Every effort you make, every kindness you give, and every bit of your beauty stays with me—today is all about loving on you.</p>
+    <button class="btn-primary" id="enter-btn">Open Your Birthday Keepsake 💖</button>
+  </div>
+
+  <!-- Music Toggle -->
+  <button id="music-toggle" aria-label="Toggle romantic instrumental music">
+    <span class="pulse-dot"></span>
+    <span id="music-label">Play Music</span>
+  </button>
+
+  <main>
+    <!-- Hero -->
+    <header class="hero">
+      <span class="badge">Celebrating You Today</span>
+      <h1>Happy Birthday,<br>Oluwadarasimi</h1>
+      <p>Gorgeous, generous, and deeply felt—thank you for every moment you show up for me and for letting me be part of your life.</p>
+      <div class="scroll-cue">Swipe &amp; Scroll Through Your Story ↓</div>
+    </header>
+
+    <!-- Romantic Slideshow -->
+    <section id="slides">
+      <div class="section-head">
+        <h2>Moments That Made Me Fall Harder</h2>
+        <p>Swipe or tap through six snapshots of the woman I’m so lucky to adore</p>
+      </div>
+
+      <div class="slideshow-shell" id="slideshow-shell">
+        <div class="slide-stage">
+          <div class="slide-photo-frame" id="slide-frame">
+            <img id="slide-img" alt="Oluwadarasimi featured moment">
+            <div class="photo-fallback-msg" id="slide-fallback">Upload <code>photo1.webp</code>–<code>photo6.webp</code> (or <code>.jpg</code>) to your repo root.</div>
+          </div>
+
+          <div class="slide-story">
+            <span class="slide-counter" id="slide-counter">Slide 01 / 06</span>
+            <h3 id="slide-title">Effortlessly Gorgeous</h3>
+            <p id="slide-desc">Even in the simplest outfit, you look captivating—soft, magnetic, and completely unforgettable.</p>
+            <div class="slide-quote" id="slide-quote">“Some people bring light; you bring home.”</div>
+          </div>
+        </div>
+
+        <div class="slide-controls">
+          <button class="btn-soft" id="prev-slide">← Previous</button>
+          <div class="slide-dots" id="slide-dots"></div>
+          <button class="btn-primary" id="next-slide">Next Slide →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery">
+      <div class="section-head">
+        <h2>Every Angle of You</h2>
+        <p>Tap any photo to view it full screen</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="photo-card" onclick="openLightboxByKey('photo1', 'Effortless beauty in crisp white')">
+          <div class="photo-wrap" id="wrap-photo1">
+            <img id="img-photo1" alt="Oluwadarasimi portrait 1">
+            <div class="photo-fallback-msg">Check <code>photo1.webp</code> / <code>photo1.jpg</code> in repo root.</div>
+          </div>
+          <div class="photo-caption">Effortless beauty in crisp white</div>
+        </div>
+
+        <div class="photo-card" onclick="openLightboxByKey('photo2', 'Bold, sweet, and impossible to miss')">
+          <div class="photo-wrap" id="wrap-photo2">
+            <img id="img-photo2" alt="Oluwadarasimi portrait 2">
+            <div class="photo-fallback-msg">Check <code>photo2.jpg</code> / <code>photo2.webp</code> in repo root.</div>
+          </div>
+          <div class="photo-caption">Bold, sweet, and impossible to miss</div>
+        </div>
+
+        <div class="photo-card" onclick="openLightboxByKey('photo3', 'That radiant smile & proud milestone')">
+          <div class="photo-wrap" id="wrap-photo3">
+            <img id="img-photo3" alt="Oluwadarasimi portrait 3">
+            <div class="photo-fallback-msg">Check <code>photo3.jpg</code> / <code>photo3.webp</code> in repo root.</div>
+          </div>
+          <div class="photo-caption">That radiant smile &amp; proud milestone</div>
+        </div>
+
+        <div class="photo-card" onclick="openLightboxByKey('photo4', 'Vibrant grace that lights up the frame')">
+          <div class="photo-wrap" id="wrap-photo4">
+            <img id="img-photo4" alt="Oluwadarasimi portrait 4">
+            <div class="photo-fallback-msg">Check <code>photo4.webp</code> / <code>photo4.jpg</code> in repo root.</div>
+          </div>
+          <div class="photo-caption">Vibrant grace that lights up the frame</div>
+        </div>
+
+        <div class="photo-card" onclick="openLightboxByKey('photo5', 'Playful joy & a heart full of peace')">
+          <div class="photo-wrap" id="wrap-photo5">
+            <img id="img-photo5" alt="Oluwadarasimi portrait 5">
+            <div class="photo-fallback-msg">Check <code>photo5.webp</code> / <code>photo5.jpg</code> in repo root.</div>
+          </div>
+          <div class="photo-caption">Playful joy &amp; a heart full of peace</div>
+        </div>
+
+        <div class="photo-card" onclick="openLightboxByKey('photo6', 'Soft warmth I’d look for in any crowd')">
+          <div class="photo-wrap" id="wrap-photo6">
+            <img id="img-photo6" alt="Oluwadarasimi portrait 6">
+            <div class="photo-fallback-msg">Check <code>photo6.webp</code> / <code>photo6.jpg</code> in repo root.</div>
+          </div>
+          <div class="photo-caption">Soft warmth I’d look for in any crowd</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compliments -->
+    <section id="compliments">
+      <div class="section-head">
+        <h2>Why I Thank My Lucky Stars For You</h2>
+        <p>Every reason my feelings for you run so deep</p>
+      </div>
+      <div class="compliments-grid">
+        <div class="compliment-card">
+          <span class="compliment-icon">💖</span>
+          <h3>A Heart That Gives</h3>
+          <p>Your kindness and generosity aren’t occasional—they’re woven into how you love, check in, and care for the people around you.</p>
+        </div>
+        <div class="compliment-card">
+          <span class="compliment-icon">🌹</span>
+          <h3>Undeniably Gorgeous</h3>
+          <p>From your glow to the way you carry yourself, you are genuinely stunning—and your spirit makes you even more attractive.</p>
+        </div>
+        <div class="compliment-card">
+          <span class="compliment-icon">🫶</span>
+          <h3>Every Effort Counts</h3>
+          <p>I notice your patience, your consistency, and the quiet ways you make me feel valued. None of it goes unseen.</p>
+        </div>
+        <div class="compliment-card">
+          <span class="compliment-icon">✨</span>
+          <h3>Feeling The Same Way</h3>
+          <p>Knowing how much you like me makes me smile—because I like you right back, deeply, honestly, and without hesitation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Note Jar -->
+    <section id="wish-jar">
+      <div class="section-head">
+        <h2>Love Notes For Oluwadarasimi</h2>
+        <p>Tap to pull another romantic reminder</p>
+      </div>
+      <div class="wish-jar-box">
+        <span class="badge">From My Heart</span>
+        <div class="wish-note-display" id="wish-note-text">
+          “Oluwadarasimi, being in your life is one of my favorite blessings—I adore your heart and I like you so much.”
+        </div>
+        <button class="btn-soft" id="next-note-btn">Pull Another Note 💌</button>
+      </div>
+    </section>
+
+    <!-- Make a Wish -->
+    <section id="make-a-wish">
+      <div class="section-head">
+        <h2>Make a Birthday Wish</h2>
+        <p>Write a wish for this new chapter and send it flying</p>
+      </div>
+      <div class="wish-maker-box">
+        <div class="wish-input-row">
+          <input type="text" id="wish-input" maxlength="140" placeholder="Type your wish for this year..." aria-label="Type your wish">
+          <button class="btn-soft" id="seal-wish-btn">Send Wish ✨</button>
+        </div>
+        <div id="wish-sealed-msg"></div>
+      </div>
+    </section>
+
+    <!-- Letter -->
+    <section id="letter">
+      <div class="section-head">
+        <h2>A Birthday Letter For You</h2>
+      </div>
+      <div class="letter-box">
+        <div class="letter-greeting">My Dearest Oluwadarasimi,</div>
+        <div class="letter-body">
+          <p>Happy Birthday to the gorgeous friend who has quietly become one of the best parts of my world. I know how much you like me, and I want you to hear it just as clearly: I like you deeply too—more than I always know how to fit into everyday conversation.</p>
+          <p>What moves me most isn’t only how stunning you are, though you truly take my breath away. It’s your generosity, your soft heart, and the real, consistent effort you put into being there. You give so much without keeping score, and I am endlessly grateful to be in your life.</p>
+          <p>As you step into this new year, my prayer is that life returns every ounce of kindness you’ve poured out—tenfold—in peace, answered prayers, joy, and moments that remind you how treasured you are.</p>
+          <p>Enjoy your day, my love-of-a-friend. You deserve every rose and every good thing coming your way.</p>
+        </div>
+        <div class="letter-sign">So grateful for you, always,<br>Yours in admiration &amp; affection 💖</div>
+
+        <div class="wish-btn-wrap">
+          <button class="btn-primary" id="celebrate-btn">Burst Birthday Confetti 🎉</button>
+          <button class="btn-soft" id="heart-shower-btn">Shower With Hearts 💖</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Made with all my heart for Oluwadarasimi’s Birthday 🌹</footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" onclick="closeLightbox(event)">
+    <button id="lightbox-close" aria-label="Close photo preview">×</button>
+    <img id="lightbox-img" src="" alt="Full view">
+    <div id="lightbox-caption"></div>
+  </div>
+
+  <script>
+    const extensions = ['.webp', '.jpg', '.jpeg', '.WEBP', '.JPG', '.JPEG', '.png', '.PNG'];
+    const resolvedSrc = {};
+
+    const slidesData = [
+      {
+        key: 'photo1',
+        title: 'Effortlessly Gorgeous',
+        desc: 'Even in the simplest outfit, you look captivating—soft, magnetic, and completely unforgettable.',
+        quote: '“Some people bring light; you bring home.”'
+      },
+      {
+        key: 'photo2',
+        title: 'Sweet Confidence',
+        desc: 'There’s a charm in the way you own every room—and a warmth that makes me genuinely glad you’re mine to cherish.',
+        quote: '“You like me, I like you—and honestly, it’s the sweetest feeling.”'
+      },
+      {
+        key: 'photo3',
+        title: 'Grace, Drive & Glow',
+        desc: 'Seeing your achievements alongside that radiant smile makes me admire your strength even more.',
+        quote: '“Watching you shine is one of my favorite sights.”'
+      },
+      {
+        key: 'photo4',
+        title: 'Generous & Radiant',
+        desc: 'Your heart is as rich as the colors you wear—generous, thoughtful, and always showing up with care.',
+        quote: '“Every effort you make is seen and deeply appreciated.”'
+      },
+      {
+        key: 'photo5',
+        title: 'Pure, Unfiltered Joy',
+        desc: 'Your laughter and peace are contagious. Being in your life feels like a blessing I never want to take for granted.',
+        quote: '“Grateful for your friendship, drawn to your beauty.”'
+      },
+      {
+        key: 'photo6',
+        title: 'Always In My Heart',
+        desc: 'Happy Birthday, Oluwadarasimi. May this year love you back just as softly and faithfully as you love others.',
+        quote: '“Here’s to you, gorgeous—today and every day after.”'
+      }
+    ];
+
+    let currentSlide = 0;
+    let slideAutoTimer = null;
+
+    function renderSlide(index) {
+      currentSlide = (index + slidesData.length) % slidesData.length;
+      const item = slidesData[currentSlide];
+      document.getElementById('slide-counter').textContent = `Slide 0${currentSlide + 1} / 0${slidesData.length}`;
+      document.getElementById('slide-title').textContent = item.title;
+      document.getElementById('slide-desc').textContent = item.desc;
+      document.getElementById('slide-quote').textContent = item.quote;
+
+      const slideImg = document.getElementById('slide-img');
+      const slideFallback = document.getElementById('slide-fallback');
+      if (resolvedSrc[item.key]) {
+        slideImg.src = resolvedSrc[item.key];
+        slideImg.style.display = 'block';
+        slideFallback.style.display = 'none';
+      } else {
+        slideImg.style.display = 'none';
+        slideFallback.style.display = 'block';
+      }
+
+      document.querySelectorAll('.dot-btn').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentSlide);
+      });
+    }
+
+    function buildDots() {
+      const dotsWrap = document.getElementById('slide-dots');
+      slidesData.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'dot-btn' + (idx === 0 ? ' active' : '');
+        btn.setAttribute('aria-label', `Go to slide ${idx + 1}`);
+        btn.addEventListener('click', () => {
+          renderSlide(idx);
+          resetSlideTimer();
+        });
+        dotsWrap.appendChild(btn);
+      });
+    }
+
+    function resetSlideTimer() {
+      clearInterval(slideAutoTimer);
+      slideAutoTimer = setInterval(() => renderSlide(currentSlide + 1), 5500);
+    }
+
+    buildDots();
+    renderSlide(0);
+    resetSlideTimer();
+
+    document.getElementById('prev-slide').addEventListener('click', () => {
+      renderSlide(currentSlide - 1);
+      resetSlideTimer();
+    });
+
+    document.getElementById('next-slide').addEventListener('click', () => {
+      renderSlide(currentSlide + 1);
+      resetSlideTimer();
+    });
+
+    // Real touch swipe on slideshow
+    let touchStartX = 0;
+    const shell = document.getElementById('slideshow-shell');
+    shell.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    shell.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 45) {
+        renderSlide(currentSlide + (dx < 0 ? 1 : -1));
+        resetSlideTimer();
+      }
+    }, { passive: true });
+
+    function initPhotos() {
+      ['photo1', 'photo2', 'photo3', 'photo4', 'photo5', 'photo6'].forEach((key) => {
+        const img = document.getElementById('img-' + key);
+        const wrap = document.getElementById('wrap-' + key);
+        let idx = 0;
+
+        function tryNext() {
+          if (idx >= extensions.length) {
+            wrap.classList.add('broken');
+            return;
+          }
+          const candidate = key + extensions[idx] + '?v=1';
+          idx++;
+          const probe = new Image();
+          probe.onload = () => {
+            img.src = candidate;
+            resolvedSrc[key] = candidate;
+            wrap.classList.remove('broken');
+            if (slidesData[currentSlide].key === key) renderSlide(currentSlide);
+          };
+          probe.onerror = tryNext;
+          probe.src = candidate;
+        }
+        tryNext();
+      });
+    }
+    initPhotos();
+
+    function openLightboxByKey(key, captionText) {
+      if (!resolvedSrc[key]) return;
+      document.getElementById('lightbox-img').src = resolvedSrc[key];
+      document.getElementById('lightbox-caption').textContent = captionText || '';
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.id === 'lightbox-close') {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    const sweetNotes = [
+      '“Oluwadarasimi, your kindness is rare—and I am so grateful I get to be in your life.”',
+      '“You’re genuinely gorgeous, and the way you care makes me like you even more.”',
+      '“Thank you for every effort, every check-in, and every bit of warmth you give me.”',
+      '“Knowing you like me as much as I like you makes today feel extra special.”',
+      '“Wishing you a year as sweet, generous, and radiant as your heart.”'
+    ];
+    let noteIndex = 0;
+    document.getElementById('next-note-btn').addEventListener('click', () => {
+      noteIndex = (noteIndex + 1) % sweetNotes.length;
+      document.getElementById('wish-note-text').textContent = sweetNotes[noteIndex];
+      burstConfetti();
+    });
+
+    document.getElementById('seal-wish-btn').addEventListener('click', () => {
+      const input = document.getElementById('wish-input');
+      const msg = document.getElementById('wish-sealed-msg');
+      const val = input.value.trim();
+      msg.textContent = val
+        ? `“${val}” — sealed with all my affection for Oluwadarasimi 💖`
+        : 'A sweet birthday wish sent out for Oluwadarasimi 💖';
+      input.value = '';
+      burstConfetti();
+      spawnAmbient(18);
+    });
+
+    // Soft Romantic Piano Synth
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyTimer = null;
+
+    const chords = [
+      [261.63, 329.63, 392.00, 493.88],
+      [220.00, 261.63, 329.63, 392.00],
+      [174.61, 220.00, 261.63, 349.23],
+      [196.00, 246.94, 293.66, 392.00]
+    ];
+    let step = 0;
+
+    function playSoftNote(freq, delay, duration) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.18);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.05);
+    }
+
+    function startMusic() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (isPlaying) return;
+      isPlaying = true;
+      document.getElementById('music-toggle').classList.add('playing');
+      document.getElementById('music-label').textContent = 'Music On';
+
+      const playLoop = () => {
+        if (!isPlaying) return;
+        const chord = chords[step % chords.length];
+        chord.forEach((freq, idx) => playSoftNote(freq, idx * 0.45, 2.8));
+        step++;
+        melodyTimer = setTimeout(playLoop, 2600);
+      };
+      playLoop();
+    }
+
+    function stopMusic() {
+      isPlaying = false;
+      clearTimeout(melodyTimer);
+      document.getElementById('music-toggle').classList.remove('playing');
+      document.getElementById('music-label').textContent = 'Play Music';
+    }
+
+    document.getElementById('music-toggle').addEventListener('click', () => {
+      isPlaying ? stopMusic() : startMusic();
+    });
+
+    // Floating Hearts, Roses & Confetti
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const symbols = ['💖', '🌹', '✨', '🌸', '🫶', '🤍'];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function spawnAmbient(count = 1) {
+      for (let i = 0; i < count; i++) {
+        if (particles.length < 56) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: canvas.height + 30,
+            vy: -(0.6 + Math.random() * 1.2),
+            vx: (Math.random() - 0.5) * 0.7,
+            size: 14 + Math.random() * 12,
+            char: symbols[Math.floor(Math.random() * symbols.length)],
+            alpha: 0.65 + Math.random() * 0.35,
+            confetti: false
+          });
+        }
+      }
+    }
+
+    function burstConfetti() {
+      const colors = ['#D4527E', '#F7BED1', '#C58E4E', '#FFFFFF', '#FF9EB5'];
+      for (let i = 0; i < 90; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 3 + Math.random() * 7;
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height * 0.55,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 3,
+          size: 6 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1,
+          confetti: true,
+          rot: Math.random() * 360
+        });
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      spawnAmbient(1);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.confetti) {
+          p.vy += 0.14;
+          p.alpha -= 0.012;
+          p.rot += 5;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+          if (p.alpha <= 0) particles.splice(i, 1);
+        } else {
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.font = `${p.size}px serif`;
+          ctx.fillText(p.char, p.x, p.y);
+          ctx.restore();
+          if (p.y < -40) particles.splice(i, 1);
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    document.getElementById('enter-btn').addEventListener('click', () => {
+      document.getElementById('welcome-overlay').classList.add('hidden');
+      startMusic();
+      burstConfetti();
+    });
+
+    document.getElementById('celebrate-btn').addEventListener('click', burstConfetti);
+    document.getElementById('heart-shower-btn').addEventListener('click', () => spawnAmbient(22));
+  </script>
+</body>
+</html>
